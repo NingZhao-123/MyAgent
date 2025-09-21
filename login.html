@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本草智养 - 登录注册</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32', // 主色调：中医绿色
+                        secondary: '#8D6E63', // 辅助色：木色
+                        accent: '#D32F2F', // 强调色：红色
+                        neutral: '#F5F5F5', // 中性色：浅灰
+                        'neutral-dark': '#212121', // 深色中性色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            }
+            .card-shadow {
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-xl flex flex-col md:flex-row">
+        <!-- 左侧图片区域 -->
+        <div class="w-full md:w-2/5 bg-gradient-primary p-8 flex items-center justify-center hidden md:block">
+            <div class="text-center text-white">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-white/20 flex items-center justify-center">
+                    <i class="fa fa-leaf text-4xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-4">本草智养</h2>
+                <p class="text-white/80 mb-6">专业中医养生助手，为您的健康保驾护航</p>
+                <!-- 删除了微信、QQ、微博图标区域 -->
+            </div>
+        </div>
+        
+        <!-- 右侧表单区域 -->
+        <div class="w-full md:w-3/5 p-8 md:p-12">
+            <!-- 切换标签 -->
+            <div class="flex mb-8">
+                <button id="loginTab" class="flex-1 py-2 text-lg font-medium text-primary border-b-2 border-primary">登录</button>
+                <button id="registerTab" class="flex-1 py-2 text-lg font-medium text-gray-500 border-b-2 border-transparent">注册</button>
+            </div>
+            
+            <!-- 登录表单 -->
+            <div id="loginForm" class="space-y-6">
+                <div>
+                    <label for="loginUsername" class="block text-sm font-medium text-gray-700 mb-1">用户名</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fa fa-user"></i>
+                        </span>
+                        <input type="text" id="loginUsername" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入用户名">
+                    </div>
+                </div>
+                <div>
+                    <label for="loginPassword" class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fa fa-lock"></i>
+                        </span>
+                        <input type="password" id="loginPassword" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入密码">
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="rememberMe" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary">
+                        <label for="rememberMe" class="ml-2 text-sm text-gray-600">记住我</label>
+                    </div>
+                    <a href="#" class="text-sm text-primary hover:text-primary/80">忘记密码？</a>
+                </div>
+                <button id="loginBtn" class="w-full py-3 px-4 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors flex items-center justify-center space-x-2">
+                    <i class="fa fa-sign-in"></i>
+                    <span>登录</span>
+                </button>
+                <div class="text-center text-sm text-gray-600">
+                    还没有账号？ <button id="switchToRegister" class="text-primary hover:text-primary/80 font-medium">立即注册</button>
+                </div>
+            </div>
+            
+            <!-- 注册表单 -->
+            <div id="registerForm" class="space-y-6 hidden">
+                <div>
+                    <label for="registerUsername" class="block text-sm font-medium text-gray-700 mb-1">用户名</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fa fa-user-plus"></i>
+                        </span>
+                        <input type="text" id="registerUsername" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入用户名">
+                    </div>
+                </div>
+                <div>
+                    <label for="registerEmail" class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fa fa-envelope"></i>
+                        </span>
+                        <input type="email" id="registerEmail" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入邮箱">
+                    </div>
+                </div>
+                <div>
+                    <label for="registerPassword" class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fa fa-lock"></i>
+                        </span>
+                        <input type="password" id="registerPassword" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入密码">
+                    </div>
+                </div>
+                <div>
+                    <label for="registerConfirmPassword" class="block text-sm font-medium text-gray-700 mb-1">确认密码</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fa fa-lock"></i>
+                        </span>
+                        <input type="password" id="registerConfirmPassword" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请再次输入密码">
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <input type="checkbox" id="agreeTerms" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary">
+                    <label for="agreeTerms" class="ml-2 text-sm text-gray-600">我已阅读并同意<a href="#" class="text-primary hover:text-primary/80">用户协议</a>和<a href="#" class="text-primary hover:text-primary/80">隐私政策</a></label>
+                </div>
+                <button id="registerBtn" class="w-full py-3 px-4 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors flex items-center justify-center space-x-2">
+                    <i class="fa fa-user-plus"></i>
+                    <span>注册</span>
+                </button>
+                <div class="text-center text-sm text-gray-600">
+                    已有账号？ <button id="switchToLogin" class="text-primary hover:text-primary/80 font-medium">立即登录</button>
+                </div>
+            </div>
+            
+            <!-- 登录/注册结果提示 -->
+            <div id="authResult" class="hidden">
+                <div id="authSuccess" class="hidden p-4 mb-4 rounded-lg bg-green-50 border border-green-200">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i class="fa fa-check-circle text-green-500"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-green-800">操作成功</h3>
+                            <div class="mt-2 text-sm text-green-700" id="authSuccessMessage">
+                                登录成功，正在跳转...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="authError" class="hidden p-4 mb-4 rounded-lg bg-red-50 border border-red-200">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i class="fa fa-exclamation-circle text-red-500"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-red-800">操作失败</h3>
+                            <div class="mt-2 text-sm text-red-700" id="authErrorMessage">
+                                用户名或密码错误
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 返回首页链接 -->
+            <div class="mt-8 text-center">
+                <a href="index.html" class="text-gray-500 hover:text-gray-700 text-sm flex items-center justify-center space-x-1">
+                    <i class="fa fa-arrow-left"></i>
+                    <span>返回首页</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 登录注册表单切换
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const switchToRegister = document.getElementById('switchToRegister');
+            const switchToLogin = document.getElementById('switchToLogin');
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            const authResult = document.getElementById('authResult');
+            const authSuccess = document.getElementById('authSuccess');
+            const authError = document.getElementById('authError');
+            const authSuccessMessage = document.getElementById('authSuccessMessage');
+            const authErrorMessage = document.getElementById('authErrorMessage');
+            
+            // 切换到注册表单
+            function showRegister() {
+                loginTab.classList.remove('text-primary', 'border-primary');
+                loginTab.classList.add('text-gray-500', 'border-transparent');
+                registerTab.classList.remove('text-gray-500', 'border-transparent');
+                registerTab.classList.add('text-primary', 'border-primary');
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                authResult.classList.add('hidden');
+            }
+            
+            // 切换到登录表单
+            function showLogin() {
+                loginTab.classList.remove('text-gray-500', 'border-transparent');
+                loginTab.classList.add('text-primary', 'border-primary');
+                registerTab.classList.remove('text-primary', 'border-primary');
+                registerTab.classList.add('text-gray-500', 'border-transparent');
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                authResult.classList.add('hidden');
+            }
+            
+            // 显示认证成功消息
+            function showAuthSuccess(message) {
+                authResult.classList.remove('hidden');
+                authSuccess.classList.remove('hidden');
+                authError.classList.add('hidden');
+                authSuccessMessage.textContent = message;
+                
+                // 3秒后自动跳转
+                setTimeout(function() {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+            
+            // 显示认证错误消息
+            function showAuthError(message) {
+                authResult.classList.remove('hidden');
+                authSuccess.classList.add('hidden');
+                authError.classList.remove('hidden');
+                authErrorMessage.textContent = message;
+            }
+
+             function handleLoginSuccess(username, sessionId) {
+                // 强制保存用户名和会话ID到本地存储
+                localStorage.setItem('user_session_id', sessionId);
+                localStorage.setItem('username', username);
+                console.log('登录成功，保存信息 - username:', username, 'sessionId:', sessionId);
+                // 延迟500毫秒跳转，确保本地存储操作完成
+                setTimeout(() => {
+                    window.location.href = 'index.html'; // 跳回主页面
+                }, 500);
+            }
+
+            // 登录按钮点击事件
+            loginBtn.addEventListener('click', function() {
+                const username = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                if (!username || !password) {
+                    showAuthError('请输入用户名和密码');
+                    return;
+                }
+                
+                // 模拟登录API调用
+                simulateLogin(username, password);
+            });
+            
+            // 注册按钮点击事件
+            registerBtn.addEventListener('click', function() {
+                const username = document.getElementById('registerUsername').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('registerConfirmPassword').value;
+                const agreeTerms = document.getElementById('agreeTerms').checked;
+                
+                if (!username || !email || !password) {
+                    showAuthError('请填写所有必填字段');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showAuthError('两次输入的密码不一致');
+                    return;
+                }
+                
+                if (!agreeTerms) {
+                    showAuthError('请同意用户协议和隐私政策');
+                    return;
+                }
+                
+                // 模拟注册API调用
+                simulateRegister(username, email, password);
+            });
+            
+            // 注册标签点击事件
+            registerTab.addEventListener('click', showRegister);
+            
+            // 登录标签点击事件
+            loginTab.addEventListener('click', showLogin);
+            
+            // 切换到注册表单
+            switchToRegister.addEventListener('click', showRegister);
+            
+            // 切换到登录表单
+            switchToLogin.addEventListener('click', showLogin);
+            
+            // 登录逻辑
+            function simulateLogin(username, password) {
+                // 显示加载状态
+                loginBtn.disabled = true;
+                loginBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> 登录中...';
+
+                // 调用真实登录接口
+                fetch('http://localhost:5001/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                })
+                .then(response => {
+                    if (!response.ok) throw new Error('登录失败');
+                    return response.json();
+                })
+                .then(data => {
+                    // 登录成功后，存储后端返回的session_id和username
+                    localStorage.setItem('user_session_id', data.session_id);
+                    localStorage.setItem('username', data.username);
+                    showAuthSuccess('登录成功，正在跳转...');
+                    // 延迟跳转确保存储完成
+                    setTimeout(() => window.location.href = 'index.html', 500);
+                })
+                .catch(error => {
+                    showAuthError('用户名或密码错误');
+                })
+                .finally(() => {
+                    // 恢复按钮状态
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = '<i class="fa fa-sign-in"></i> 登录';
+                });
+            }
+
+            // 注册逻辑
+            function simulateRegister(username, email, password) {
+                registerBtn.disabled = true;
+                registerBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> 注册中...';
+
+                fetch('http://localhost:5001/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                })
+                .then(response => {
+                    if (!response.ok) throw new Error('注册失败');
+                    return response.json();
+                })
+                .then(data => {
+                    showAuthSuccess('注册成功，请登录');
+                    setTimeout(showLogin, 2000);
+                })
+                .catch(error => {
+                    showAuthError('注册失败：' + error.message);
+                })
+                .finally(() => {
+                    registerBtn.disabled = false;
+                    registerBtn.innerHTML = '<i class="fa fa-user-plus"></i> 注册';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

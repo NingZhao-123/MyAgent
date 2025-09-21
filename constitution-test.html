@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中医体质测试</title>
+  <style>
+    /* 通用样式重置与基础设置 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1,
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    p {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #666;
+    }
+
+    /* 进度条样式 */
+    .progress-wrap {
+      margin-bottom: 30px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      color: #999;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background-color: #ebeaea;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      background-color: #7AA874;
+      width: 0;
+      transition: width 0.3s ease;
+    }
+
+    /* 问题卡片样式 */
+    .question-card {
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .question-card h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      padding: 10px 15px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option:hover {
+      border-color: #7AA874;
+      background-color: #f0f9ef;
+    }
+
+    .option.selected {
+      border-color: #7AA874;
+      background-color: #f0f9ef;
+    }
+
+    /* 按钮样式 */
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .prev-btn {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      color: #666;
+    }
+
+    .prev-btn:hover {
+      background-color: #f1f1f1;
+    }
+
+    .next-btn {
+      background-color: #7AA874;
+      color: #fff;
+    }
+
+    .next-btn:hover {
+      background-color: #6A9864;
+    }
+
+    /* 测试完成页面样式 */
+    .result-ready {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .result-ready .check-icon {
+      font-size: 40px;
+      color: #7AA874;
+      margin-bottom: 20px;
+    }
+
+    .result-ready h2 {
+      margin-bottom: 10px;
+    }
+
+    .analysis-progress {
+      width: 80%;
+      margin: 20px auto;
+    }
+
+    .result-btn {
+      background-color: #7AA874;
+      color: #fff;
+      padding: 12px 30px;
+      font-size: 16px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .result-btn:hover {
+      background-color: #6A9864;
+    }
+
+    /* 分析结果页面样式 */
+    .analysis-result {
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .analysis-result h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      color: #7AA874;
+    }
+
+    .analysis-result p {
+      text-align: left;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .constitution-type {
+      font-weight: bold;
+      color: #7AA874;
+    }
+
+    .recommendation {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .recommendation h4 {
+      margin-bottom: 10px;
+    }
+
+    .recommendation ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    .recommendation li {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container" id="app">
+    <!-- 答题阶段容器，初始显示 -->
+    <div id="question-stage" class="fade-in">
+      <h1>中医体质测试</h1>
+      <p>通过回答以下问题，了解您的体质类型，获取个性化养生建议</p>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>进度</span>
+          <span id="progress-text">1/20</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress" class="progress"></div>
+        </div>
+      </div>
+      <div id="question-card" class="question-card">
+        <h3 id="question-text">1. 您容易感到疲劳吗？</h3>
+        <div class="options" id="options">
+          <!-- 选项将由JS动态生成 -->
+        </div>
+      </div>
+      <div class="btn-group">
+        <button id="prev-btn" class="prev-btn" disabled>上一题</button>
+        <button id="next-btn" class="next-btn" disabled>下一题</button>
+      </div>
+    </div>
+
+    <!-- 测试完成等待分析容器，答题结束后显示 -->
+    <div id="result-wait-stage" class="result-ready" style="display: none;">
+      <i class="fa fa-check check-icon"></i>
+      <h2>测试完成！</h2>
+      <p>感谢您完成中医体质测试，我们正在分析您的体质类型</p>
+      <div class="progress-wrap analysis-progress">
+        <div class="progress-label">
+          <span>分析进度</span>
+          <span>100%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress" style="width: 100%;"></div>
+        </div>
+      </div>
+      <button id="view-result-btn" class="result-btn">查看分析结果</button>
+    </div>
+
+    <!-- 分析结果展示容器，点击按钮后显示 -->
+    <div id="analysis-result-stage" class="analysis-result" style="display: none;">
+      <h3>体质分析结果</h3>
+      <p id="result-desc">您的体质类型为<span id="constitution-type" class="constitution-type">平和质</span>，<span id="constitution-desc">平和质是最稳定、最健康的体质。</span></p>
+      
+      <div class="recommendation">
+        <h4>养生建议：</h4>
+        <ul id="constitution-tips">
+          <li>保持均衡饮食，不偏食</li>
+          <li>规律作息，保证充足睡眠</li>
+          <li>适度运动，如散步、太极拳等</li>
+          <li>保持心情舒畅，避免情绪波动</li>
+        </ul>
+      </div>
+      
+      <div class="recommendation">
+        <h4>饮食建议：</h4>
+        <ul id="diet-tips">
+          <li>多吃五谷杂粮、蔬菜瓜果</li>
+          <li>适量食用瘦肉、鱼类、豆类</li>
+          <li>避免过食辛辣、油腻、生冷食物</li>
+        </ul>
+      </div>
+      
+      <div class="recommendation">
+        <h4>体质倾向分布：</h4>
+        <div id="constitution-distribution">
+          <!-- 体质分布将由JS动态生成 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 中医体质类型定义
+    const CONSTITUTION_TYPES = {
+      PINGHE: {
+        name: "平和质",
+        description: "阴阳气血调和，以体态适中、面色红润、精力充沛等为主要特征。",
+        tips: [
+          "保持均衡饮食，不偏食",
+          "规律作息，保证充足睡眠",
+          "适度运动，如散步、太极拳等",
+          "保持心情舒畅，避免情绪波动"
+        ],
+        dietTips: [
+          "多吃五谷杂粮、蔬菜瓜果",
+          "适量食用瘦肉、鱼类、豆类",
+          "避免过食辛辣、油腻、生冷食物"
+        ]
+      },
+      QIXU: {
+        name: "气虚质",
+        description: "元气不足，以疲乏、气短、自汗等气虚表现为主要特征。",
+        tips: [
+          "注意休息，避免过度劳累",
+          "适当进行温和的运动，如八段锦、瑜伽",
+          "保持情绪稳定，避免思虑过度",
+          "注意保暖，避免受寒"
+        ],
+        dietTips: [
+          "多食用具有补气作用的食物，如山药、黄芪、红枣",
+          "适量食用小米、粳米、糯米等谷物",
+          "避免食用生冷食物和冷饮"
+        ]
+      },
+      YANGXU: {
+        name: "阳虚质",
+        description: "阳气不足，以畏寒怕冷、手足不温等虚寒表现为主要特征。",
+        tips: [
+          "注意保暖，尤其是背部和下肢",
+          "适当晒太阳，增加阳气",
+          "进行有氧运动，如慢跑、快步走",
+          "保持心情开朗，避免抑郁"
+        ],
+        dietTips: [
+          "多食用温阳散寒的食物，如羊肉、韭菜、生姜",
+          "适量食用核桃、栗子、桂圆等坚果",
+          "避免食用生冷食物和冷饮"
+        ]
+      },
+      YINXU: {
+        name: "阴虚质",
+        description: "阴液亏少，以口燥咽干、手足心热等虚热表现为主要特征。",
+        tips: [
+          "避免熬夜，保证充足睡眠",
+          "保持环境湿润，避免干燥",
+          "进行轻柔的运动，如太极拳、冥想",
+          "避免情绪激动，保持心态平和"
+        ],
+        dietTips: [
+          "多食用滋阴润燥的食物，如银耳、百合、梨",
+          "适量食用芝麻、蜂蜜、鸭肉等",
+          "避免食用辛辣、温热、油炸食物"
+        ]
+      },
+      TANSHI: {
+        name: "痰湿质",
+        description: "痰湿凝聚，以形体肥胖、腹部肥满、口黏苔腻等痰湿表现为主要特征。",
+        tips: [
+          "控制体重，避免肥胖",
+          "增加户外活动，如散步、游泳",
+          "保持居住环境干燥",
+          "避免思虑过度"
+        ],
+        dietTips: [
+          "多食用健脾利湿的食物，如薏米、冬瓜、赤小豆",
+          "适量食用鲫鱼、鲤鱼、南瓜等",
+          "避免食用肥甘厚味、甜腻食物"
+        ]
+      },
+      SHIRE: {
+        name: "湿热质",
+        description: "湿热内蕴，以面垢油光、口苦、苔黄腻等湿热表现为主要特征。",
+        tips: [
+          "保持皮肤清洁，避免感染",
+          "避免高温潮湿环境",
+          "进行中等强度运动，如跑步、爬山",
+          "保持心情舒畅，避免压抑"
+        ],
+        dietTips: [
+          "多食用清热利湿的食物，如绿豆、苦瓜、黄瓜",
+          "适量食用芹菜、莲子、冬瓜等",
+          "避免食用辛辣、油腻、甜食"
+        ]
+      },
+      XUEYU: {
+        name: "血瘀质",
+        description: "血行不畅，以肤色晦暗、舌质紫暗等血瘀表现为主要特征。",
+        tips: [
+          "保持心情舒畅，避免抑郁",
+          "进行有氧运动，促进血液循环",
+          "注意保暖，避免寒冷刺激",
+          "避免长时间保持同一姿势"
+        ],
+        dietTips: [
+          "多食用活血化瘀的食物，如黑木耳、桃仁、红花",
+          "适量食用红枣、红糖、玫瑰花等",
+          "避免食用寒凉食物"
+        ]
+      },
+      QIYU: {
+        name: "气郁质",
+        description: "气机郁滞，以神情抑郁、忧虑脆弱等气郁表现为主要特征。",
+        tips: [
+          "多参加社交活动，保持心情开朗",
+          "进行户外运动，如登山、郊游",
+          "培养兴趣爱好，转移注意力",
+          "保证充足睡眠"
+        ],
+        dietTips: [
+          "多食用疏肝理气的食物，如柑橘、玫瑰花、茉莉花",
+          "适量食用黄花菜、海带、萝卜等",
+          "避免食用生冷食物"
+        ]
+      },
+      TEBEI: {
+        name: "特禀质",
+        description: "先天失常，以生理缺陷、过敏反应等为主要特征。",
+        tips: [
+          "避免接触过敏原",
+          "保持室内清洁，减少尘螨",
+          "进行适度运动，增强体质",
+          "保持心情平静，避免紧张"
+        ],
+        dietTips: [
+          "多食用具有抗过敏作用的食物，如红枣、蜂蜜、胡萝卜",
+          "避免食用已知过敏的食物",
+          "饮食清淡，避免辛辣刺激性食物"
+        ]
+      }
+    };
+
+    // 测试题库（20道题）
+    const QUESTIONS = [
+      {
+        id: 1,
+        text: "您容易感到疲劳吗？",
+        options: ["很少", "偶尔", "经常", "总是"],
+        scores: {
+          1: { QIXU: 0, YANGXU: 0 },
+          2: { QIXU: 1, YANGXU: 1 },
+          3: { QIXU: 3, YANGXU: 2 },
+          4: { QIXU: 5, YANGXU: 3 }
+        }
+      },
+      {
+        id: 2,
+        text: "您手脚温度如何？",
+        options: ["温热", "适中", "偏凉", "冰凉"],
+        scores: {
+          1: { YINXU: 3 },
+          2: {},
+          3: { YANGXU: 3 },
+          4: { YANGXU: 5 }
+        }
+      },
+      {
+        id: 3,
+        text: "您的皮肤状况如何？",
+        options: ["光滑有弹性", "偏干燥", "偏油腻", "易生痤疮"],
+        scores: {
+          1: {},
+          2: { YINXU: 3 },
+          3: { TANSHI: 2 },
+          4: { SHIRE: 4 }
+        }
+      },
+      {
+        id: 4,
+        text: "您的大便情况如何？",
+        options: ["正常", "干燥", "溏稀", "黏滞不爽"],
+        scores: {
+          1: {},
+          2: { YINXU: 3 },
+          3: { YANGXU: 3, QIXU: 2 },
+          4: { TANSHI: 4, SHIRE: 3 }
+        }
+      },
+      {
+        id: 5,
+        text: "您的情绪状态如何？",
+        options: ["开朗乐观", "容易心烦", "容易焦虑", "容易抑郁"],
+        scores: {
+          1: {},
+          2: { YINXU: 3 },
+          3: { QIYU: 3 },
+          4: { QIYU: 5 }
+        }
+      },
+      {
+        id: 6,
+        text: "您的睡眠质量如何？",
+        options: ["很好", "一般", "多梦易醒", "失眠"],
+        scores: {
+          1: {},
+          2: {},
+          3: { QIXU: 2, QIYU: 3 },
+          4: { YINXU: 4, QIYU: 5 }
+        }
+      },
+      {
+        id: 7,
+        text: "您容易感冒吗？",
+        options: ["很少", "偶尔", "经常", "几乎每月一次"],
+        scores: {
+          1: {},
+          2: { QIXU: 1 },
+          3: { QIXU: 3, TEBEI: 2 },
+          4: { QIXU: 5, TEBEI: 4 }
+        }
+      },
+      {
+        id: 8,
+        text: "您的体型如何？",
+        options: ["偏瘦", "适中", "偏胖", "肥胖"],
+        scores: {
+          1: { YINXU: 2 },
+          2: {},
+          3: { TANSHI: 3 },
+          4: { TANSHI: 5 }
+        }
+      },
+      {
+        id: 9,
+        text: "您的舌苔颜色？",
+        options: ["淡红", "淡白", "红", "黄厚腻"],
+        scores: {
+          1: {},
+          2: { YANGXU: 3 },
+          3: { YINXU: 3 },
+          4: { SHIRE: 5 }
+        }
+      },
+      {
+        id: 10,
+        text: "您容易出汗吗？",
+        options: ["很少出汗", "正常", "稍动即汗", "夜间盗汗"],
+        scores: {
+          1: {},
+          2: {},
+          3: { QIXU: 4 },
+          4: { YINXU: 4 }
+        }
+      },
+      {
+        id: 11,
+        text: "您的食欲如何？",
+        options: ["很好", "一般", "较差", "时好时坏"],
+        scores: {
+          1: {},
+          2: {},
+          3: { QIXU: 3, YANGXU: 2 },
+          4: { QIYU: 3 }
+        }
+      },
+      {
+        id: 12,
+        text: "您的月经情况（女性）？",
+        options: ["正常", "量少色淡", "量多色暗", "有血块", "痛经"],
+        scores: {
+          1: {},
+          2: { QIXU: 3, YANGXU: 2 },
+          3: { YINXU: 2 },
+          4: { XUEYU: 4 },
+          5: { XUEYU: 5 }
+        }
+      },
+      {
+        id: 13,
+        text: "您容易口渴吗？",
+        options: ["很少口渴", "口干但不欲饮", "口干想喝水", "口渴喜冷饮"],
+        scores: {
+          1: {},
+          2: { TANSHI: 3 },
+          3: { YINXU: 3 },
+          4: { YINXU: 5 }
+        }
+      },
+      {
+        id: 14,
+        text: "您的眼睛状态如何？",
+        options: ["明亮有神", "容易干涩", "容易浮肿", "容易发红"],
+        scores: {
+          1: {},
+          2: { YINXU: 4 },
+          3: { TANSHI: 3 },
+          4: { SHIRE: 3 }
+        }
+      },
+      {
+        id: 15,
+        text: "您的性格特点？",
+        options: ["开朗外向", "温和稳重", "敏感细腻", "急躁易怒"],
+        scores: {
+          1: {},
+          2: {},
+          3: { QIYU: 3 },
+          4: { SHIRE: 3, YINXU: 2 }
+        }
+      },
+      {
+        id: 16,
+        text: "您的耐寒能力？",
+        options: ["耐寒", "一般", "怕冷", "特别怕冷"],
+        scores: {
+          1: {},
+          2: {},
+          3: { YANGXU: 3 },
+          4: { YANGXU: 5 }
+        }
+      },
+      {
+        id: 17,
+        text: "您的耐热能力？",
+        options: ["耐热", "一般", "怕热", "特别怕热"],
+        scores: {
+          1: {},
+          2: {},
+          3: { YINXU: 3 },
+          4: { YINXU: 5 }
+        }
+      },
+      {
+        id: 18,
+        text: "您容易皮肤过敏吗？",
+        options: ["从不", "偶尔", "经常", "有过敏性疾病"],
+        scores: {
+          1: {},
+          2: { TEBEI: 2 },
+          3: { TEBEI: 4 },
+          4: { TEBEI: 6 }
+        }
+      },
+      {
+        id: 19,
+        text: "您的头发情况？",
+        options: ["浓密有光泽", "干燥易断", "油腻易脱", "有白发"],
+        scores: {
+          1: {},
+          2: { YINXU: 3 },
+          3: { TANSHI: 3, SHIRE: 2 },
+          4: { YANGXU: 2, YINXU: 2 }
+        }
+      },
+      {
+        id: 20,
+        text: "您的记忆力如何？",
+        options: ["很好", "一般", "容易忘记", "经常忘记"],
+        scores: {
+          1: {},
+          2: {},
+          3: { QIXU: 2, YANGXU: 2 },
+          4: { YANGXU: 4, YINXU: 3 }
+        }
+      }
+    ];
+
+    // 应用状态
+    const state = {
+      currentQuestionIndex: 0,
+      userAnswers: {},
+      scores: {
+        PINGHE: 0,
+        QIXU: 0,
+        YANGXU: 0,
+        YINXU: 0,
+        TANSHI: 0,
+        SHIRE: 0,
+        XUEYU: 0,
+        QIYU: 0,
+        TEBEI: 0
+      }
+    };
+
+    // DOM元素
+    const elements = {
+      questionStage: document.getElementById('question-stage'),
+      resultWaitStage: document.getElementById('result-wait-stage'),
+      analysisResultStage: document.getElementById('analysis-result-stage'),
+      questionText: document.getElementById('question-text'),
+      optionsContainer: document.getElementById('options'),
+      prevBtn: document.getElementById('prev-btn'),
+      nextBtn: document.getElementById('next-btn'),
+      progressText: document.getElementById('progress-text'),
+      progressBar: document.getElementById('progress'),
+      viewResultBtn: document.getElementById('view-result-btn'),
+      constitutionType: document.getElementById('constitution-type'),
+      constitutionDesc: document.getElementById('constitution-desc'),
+      constitutionTips: document.getElementById('constitution-tips'),
+      dietTips: document.getElementById('diet-tips'),
+      constitutionDistribution: document.getElementById('constitution-distribution')
+    };
+
+    // 初始化应用
+    function initApp() {
+      renderQuestion();
+      setupEventListeners();
+    }
+
+    // 渲染当前问题
+    function renderQuestion() {
+      const question = QUESTIONS[state.currentQuestionIndex];
+      elements.questionText.textContent = `${question.id}. ${question.text}`;
+      
+      elements.optionsContainer.innerHTML = '';
+      question.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.className = 'option';
+        optionEl.dataset.value = index + 1;
+        optionEl.textContent = option;
+        
+        // 如果已经选择了该选项，添加选中样式
+        if (state.userAnswers[question.id] === index + 1) {
+          optionEl.classList.add('selected');
+        }
+        
+        optionEl.addEventListener('click', () => selectOption(index + 1));
+        elements.optionsContainer.appendChild(optionEl);
+      });
+      
+      updateProgress();
+      updateButtonStates();
+    }
+
+    // 选择选项
+    function selectOption(value) {
+      const questionId = QUESTIONS[state.currentQuestionIndex].id;
+      state.userAnswers[questionId] = value;
+      
+      // 更新选项样式
+      const options = elements.optionsContainer.querySelectorAll('.option');
+      options.forEach(option => {
+        if (parseInt(option.dataset.value) === value) {
+          option.classList.add('selected');
+        } else {
+          option.classList.remove('selected');
+        }
+      });
+      
+      elements.nextBtn.disabled = false;
+    }
+
+    // 更新进度条
+    function updateProgress() {
+      const progress = ((state.currentQuestionIndex + 1) / QUESTIONS.length) * 100;
+      elements.progressBar.style.width = `${progress}%`;
+      elements.progressText.textContent = `${state.currentQuestionIndex + 1}/${QUESTIONS.length}`;
+    }
+
+    // 更新按钮状态
+    function updateButtonStates() {
+      elements.prevBtn.disabled = state.currentQuestionIndex === 0;
+      
+      if (state.currentQuestionIndex === QUESTIONS.length - 1) {
+        elements.nextBtn.textContent = '完成测试';
+      } else {
+        elements.nextBtn.textContent = '下一题';
+      }
+      
+      // 如果当前问题没有选择答案，禁用下一题按钮
+      const currentQuestionId = QUESTIONS[state.currentQuestionIndex].id;
+      elements.nextBtn.disabled = !(currentQuestionId in state.userAnswers);
+    }
+
+    // 计算体质得分
+    function calculateScores() {
+      // 重置得分
+      Object.keys(state.scores).forEach(key => {
+        state.scores[key] = 0;
+      });
+      
+      // 根据用户答案计算得分
+      Object.entries(state.userAnswers).forEach(([questionId, answer]) => {
+        const question = QUESTIONS.find(q => q.id === parseInt(questionId));
+        if (question && question.scores[answer]) {
+          Object.entries(question.scores[answer]).forEach(([constitutionType, score]) => {
+            state.scores[constitutionType] += score;
+          });
+        }
+      });
+      
+      // 计算平和质得分（特殊计算方式）
+      const otherScores = Object.values(state.scores).filter((_, index) => index !== 0);
+      const maxOtherScore = Math.max(...otherScores);
+      state.scores.PINGHE = 100 - maxOtherScore; // 简单算法，实际应更复杂
+      
+      console.log("体质得分计算结果:", state.scores);
+    }
+
+    // 获取主导体质
+    function getDominantConstitution() {
+      let dominantType = 'PINGHE';
+      let maxScore = state.scores.PINGHE;
+      
+      Object.entries(state.scores).forEach(([type, score]) => {
+        if (score > maxScore) {
+          maxScore = score;
+          dominantType = type;
+        }
+      });
+      
+      return dominantType;
+    }
+
+    // 显示结果
+    function showResult() {
+      calculateScores();
+      const dominantType = getDominantConstitution();
+      const constitution = CONSTITUTION_TYPES[dominantType];
+      
+      elements.constitutionType.textContent = constitution.name;
+      elements.constitutionDesc.textContent = constitution.description;
+      
+      // 渲染养生建议
+      elements.constitutionTips.innerHTML = '';
+      constitution.tips.forEach(tip => {
+        const li = document.createElement('li');
+        li.textContent = tip;
+        elements.constitutionTips.appendChild(li);
+      });
+      
+      // 渲染饮食建议
+      elements.dietTips.innerHTML = '';
+      constitution.dietTips.forEach(tip => {
+        const li = document.createElement('li');
+        li.textContent = tip;
+        elements.dietTips.appendChild(li);
+      });
+      
+      // 渲染体质分布
+      elements.constitutionDistribution.innerHTML = '';
+      Object.entries(state.scores).forEach(([type, score]) => {
+        const constitution = CONSTITUTION_TYPES[type];
+        const container = document.createElement('div');
+        container.className = 'mb-2';
+        container.innerHTML = `
+          <div class="flex justify-between text-sm mb-1">
+            <span>${constitution.name}</span>
+            <span>${Math.round(score)}分</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-primary h-2 rounded-full" style="width: ${Math.min(score, 100)}%"></div>
+          </div>
+        `;
+        elements.constitutionDistribution.appendChild(container);
+      });
+      
+      elements.questionStage.style.display = 'none';
+      elements.resultWaitStage.style.display = 'none';
+      elements.analysisResultStage.style.display = 'block';
+    }
+
+    // 设置事件监听器
+    function setupEventListeners() {
+      elements.prevBtn.addEventListener('click', () => {
+        if (state.currentQuestionIndex > 0) {
+          state.currentQuestionIndex--;
+          renderQuestion();
+        }
+      });
+      
+      elements.nextBtn.addEventListener('click', () => {
+        if (state.currentQuestionIndex < QUESTIONS.length - 1) {
+          state.currentQuestionIndex++;
+          renderQuestion();
+        } else {
+          // 完成测试，显示结果等待页面
+          elements.questionStage.style.display = 'none';
+          elements.resultWaitStage.style.display = 'block';
+        }
+      });
+        
+      elements.viewResultBtn.addEventListener('click', showResult);
+    }
+
+    // 启动应用
+    initApp();
+  </script>
+</body>
+
+</html>

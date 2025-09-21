@@ -1,0 +1,140 @@
+/* button-styles.css */
+/* 消息容器样式 */
+.message-container {
+    position: relative;
+}
+/* 按钮区域样式 */
+.message-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding: 0 4px;
+    font-size: 12px;
+    color: #6b7280;
+}
+.message-actions button {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.message-actions button:hover {
+    color: #7AA874; /* 主色调 */
+}
+.message-actions button i {
+    margin-right: 4px;
+}
+/* 按钮状态样式 */
+button.liked {
+    color: #22c55e !important; /* 绿色 */
+}
+button.disliked {
+    color: #ef4444 !important; /* 红色 */
+}
+button.favorited {
+    color: #eab308 !important; /* 黄色 */
+}
+/* 提示消息样式 */
+.custom-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #333;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.custom-toast.show {
+    opacity: 1;
+}
+/* Markdown样式 */
+.markdown-content {
+    line-height: 1.6;
+}
+.markdown-content h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 1rem 0 0.5rem;
+    color: #374151;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.3rem;
+}
+.markdown-content h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0.8rem 0 0.4rem;
+    color: #374151;
+}
+.markdown-content h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0.7rem 0 0.3rem;
+    color: #374151;
+}
+.markdown-content p {
+    margin-bottom: 0.8rem;
+    color: #4b5563;
+}
+.markdown-content ul, 
+.markdown-content ol {
+    margin: 0.5rem 0 0.8rem 1.5rem;
+    color: #4b5563;
+}
+.markdown-content ul {
+    list-style-type: disc;
+}
+.markdown-content ol {
+    list-style-type: decimal;
+}
+.markdown-content li {
+    margin-bottom: 0.3rem;
+}
+.markdown-content strong {
+    font-weight: 600;
+    color: #111827;
+}
+.markdown-content em {
+    font-style: italic;
+    color: #6b7280;
+}
+.markdown-content hr {
+    border: 0;
+    border-top: 1px solid #e5e7eb;
+    margin: 1rem 0;
+}
+.markdown-content blockquote {
+    border-left: 3px solid #7AA874;
+    padding-left: 0.8rem;
+    margin: 0.8rem 0;
+    color: #6b7280;
+    font-style: italic;
+}
+/* 快捷提问样式 */
+.quick-questions {
+    margin-top: 12px;
+}
+.quick-question-btn {
+    background-color: #f0f4f1;
+    border: none;
+    border-radius: 16px;
+    padding: 4px 12px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.quick-question-btn:hover {
+    background-color: #dcefd8;
+    color: #2E7D32;
+    transform: translateY(-1px);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}

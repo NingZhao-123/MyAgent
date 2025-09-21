@@ -1,0 +1,121 @@
+/* 自定义滚动条样式 - 隐藏默认滚动条，改为更美观的细条样式 */
+.custom-scrollbar {
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: rgba(156, 163, 175, 0.3) transparent; /* Firefox */
+}
+
+/* Chrome, Edge, Safari */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.3);
+    border-radius: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(156, 163, 175, 0.5);
+}
+
+/* 侧边栏项目悬停效果增强 */
+.sidebar-hover {
+    transition: all 0.2s ease;
+}
+
+.sidebar-hover:hover {
+    background-color: rgba(243, 244, 246, 0.8);
+}
+
+/* 自定义滑块样式（替代传统滚动条的另一种方案） */
+.custom-slider-container {
+    position: relative;
+}
+
+.custom-slider {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 2px;
+    height: 100%;
+    background-color: rgba(229, 231, 235, 0.5);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.custom-scrollbar:hover .custom-slider {
+    opacity: 1;
+}
+
+.custom-slider-thumb {
+    position: absolute;
+    width: 4px;
+    background-color: rgba(156, 163, 175, 0.7);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.custom-slider-thumb:hover {
+    background-color: rgba(156, 163, 175, 1);
+}
+
+/* 上下文菜单样式 */
+#chat-context-menu {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#chat-context-menu button {
+    transition: background-color 0.2s ease;
+}
+
+#chat-context-menu button:first-child {
+    border-top-left-radius: 0.375rem;
+    border-top-right-radius: 0.375rem;
+}
+
+#chat-context-menu button:last-child {
+    border-bottom-left-radius: 0.375rem;
+    border-bottom-right-radius: 0.375rem;
+}
+
+/* 菜单按钮悬停效果 */
+.chat-menu-btn {
+    transition: opacity 0.2s ease;
+}
+
+/* 添加以下样式到custom-scrollbar.css文件末尾 */
+
+/* 侧边栏收起状态样式 */
+.sidebar-collapsed {
+  width: 2rem !important; /* 保留足够宽度显示按钮 */
+  overflow: hidden;
+  transition: width 0.3s ease;
+}
+
+/* 侧边栏展开状态样式 */
+.sidebar-expanded {
+  width: 20rem !important; /* 与原有宽度一致 */
+  transition: width 0.3s ease;
+}
+
+/* 三角形图标旋转动画 */
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* 主内容区扩展样式 */
+.main-expanded {
+  margin-left: 0 !important;
+  transition: margin-left 0.3s ease;
+}
+
+.main-collapsed {
+  margin-left: 2rem !important; /* 与侧边栏宽度一致 */
+  transition: margin-left 0.3s ease;
+}
+

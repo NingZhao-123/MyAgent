@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本草智养 - 中医养生助手</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="router.js"></script>     
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <link href="button-styles.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="custom-scrollbar.css">
+  <script src="auth-connector.js"></script>
+  <!-- 配置Tailwind自定义颜色 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7AA874',      // 浅绿主色调
+            primaryLight: '#E8F3E8', // 更浅的绿色背景
+            primaryDark: '#5A8A56',  // 深一点的绿色用于强调
+            secondary: 'fffaf0',    // 米白色辅助色
+            neutral: '#F9F7F3',      // 中性底色
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .sidebar-hover {
+        @apply hover:bg-primaryLight transition-colors duration-200 cursor-pointer;
+      }
+      .sidebar-active {
+        @apply bg-primaryLight border-r-4 border-primary;
+      }
+      .card-shadow {
+        @apply shadow-sm hover:shadow-md transition-shadow duration-300;
+      }
+      .language-menu {
+        position: absolute;
+        right: 10px;
+        top: 40px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        width: 180px;
+        z-index: 100;
+      }
+      .language-menu-title {
+        padding: 8px 16px;
+        font-size: 14px;
+        color: #666;
+        border-bottom: 1px solid #eee;
+      }
+      .language-option {
+        padding: 8px 16px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+      .language-option:hover {
+        background-color: #f5f5f5;
+      }
+      .language-option.active {
+        background-color: #E8F3E8;
+        color: #5A8A56;
+      }
+    }
+  </style>
+</head>
+<body class="bg-neutral h-screen flex overflow-hidden text-gray-800">
+  <!-- 左侧侧边栏 -->
+  <aside class="w-80 bg-white border-r border-gray-100 flex flex-col h-full shadow-sm z-10 transition-all duration-300">
+    <div class="p-4 border-b border-gray-100 bg-white">
+      <div class="flex items-center justify-between mb-4 relative">
+        <!-- 三角形图标按钮 - 改为固定定位 -->
+        <button id="sidebar-toggle" class="fixed left-2 flex items-center justify-center h-[2.0em] w-6 z-20 text-gray-500 hover:text-gray-700 transition-transform" style="top: 1rem; line-height: 1;">
+        <i class="fa fa-caret-left text-[1.1em]"></i>
+      </button>
+        <!-- 标题文字 - 增加左侧偏移，避免被按钮遮挡 -->
+        <h1 class="text-lg font-bold text-gray-800 ml-6">本草智养</h1>
+        <!-- 加号按钮保持不变 -->
+        <button id="new-chat-btn" class="w-8 h-8 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100">
+          <i class="fa fa-plus text-sm"></i>
+        </button>
+      </div>
+      <div class="relative">
+        <input type="text" id="search-input" placeholder="搜索对话或内容..." 
+               class="w-full h-9 pl-9 pr-4 rounded-lg bg-gray-100 border-0 focus:ring-1 focus:ring-primary/30 text-sm">
+        <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+      </div>
+    </div>
+    <div class="flex-1 overflow-hidden position-relative">
+      <div id="sidebar-scroll-content" class="custom-scrollbar h-full overflow-y-auto py-2">
+        <!-- 养生工具 -->
+        <div class="px-4 py-2 text-xs text-gray-500 font-medium">养生工具</div>
+        <div class="space-y-1 mb-4">
+          <div class="flex items-center p-3 sidebar-hover rounded-r-lg" data-tool="constitution-test">
+            <div class="w-10 h-10 rounded-md bg-primaryLight/50 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+              <i class="fa fa-balance-scale"></i>
+            </div>
+            <p class="text-sm text-gray-700">体质测试</p>
+          </div>
+          <div class="flex items-center p-3 sidebar-hover rounded-r-lg" data-tool="solar-term">
+            <div class="w-10 h-10 rounded-md bg-primaryLight/50 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+              <i class="fa fa-calendar"></i>
+            </div>
+            <p class="text-sm text-gray-700">节气养生</p>
+          </div>
+          <div class="flex items-center p-3 sidebar-hover rounded-r-lg" data-tool="favorites">
+            <div class="w-10 h-10 rounded-md bg-primaryLight/50 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+              <i class="fa fa-bookmark-o"></i>
+            </div>
+            <p class="text-sm text-gray-700">我的收藏</p>
+          </div>
+        </div>
+        <!-- 我的对话（独立容器） -->
+        <div class="px-4 py-2 text-xs text-gray-500 font-medium">我的对话</div>
+        <div id="my-chats-list" class="space-y-1">
+          <!-- 新会话会动态插入到这里 -->
+        </div>
+      </div>
+      <div class="custom-slider">
+        <div class="custom-slider-thumb" id="sidebar-slider-thumb"></div>
+      </div>
+    </div>
+    <div class="p-3 border-t border-gray-100 bg-white">
+      <div class="flex items-center">
+        <div class="w-10 h-10 rounded-full bg-primaryLight/50 flex items-center justify-center text-primary mr-3">
+          <i class="fa fa-user"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-gray-700 truncate">我的账号</p>
+          <p class="text-xs text-gray-500 truncate">点击查看个人中心</p>
+        </div>
+        <button class="text-gray-400 hover:text-primary transition-colors">
+          <i class="fa fa-ellipsis-v"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+ <!-- 右侧对话部分 -->
+<main class="flex-1 flex flex-col bg-neutral overflow-hidden">
+  <!-- 顶部标题栏 -->
+  <div class="h-14 border-b border-gray-200 bg-white flex items-center justify-between px-6 relative">
+    <h2 id="chat-title" class="text-gray-800 font-medium">新对话</h2>
+    <div class="flex items-center space-x-4">
+      <button id="favorite-btn" class="text-gray-500 hover:text-primary transition-colors">
+        <i class="fa fa-star-o"></i>
+      </button>
+      <button id="share-btn" class="text-gray-500 hover:text-primary transition-colors">
+        <i class="fa fa-share-alt"></i>
+      </button>
+      <button id="more-options-btn" class="text-gray-500 hover:text-primary transition-colors relative">
+        <i class="fa fa-ellipsis-v"></i>
+        
+        <!-- 语言选择菜单 -->
+        <div id="language-menu" class="language-menu hidden">
+          <div class="language-menu-title">选择语言</div>
+          <div class="language-option active" data-lang="zh">中文</div>
+          <div class="language-option" data-lang="en">英语</div>
+          <div class="language-option" data-lang="es">西班牙语</div>
+          <div class="language-option" data-lang="fr">法语</div>
+          <div class="language-option" data-lang="ar">阿拉伯语</div>
+        </div>
+      </button>
+    </div>
+  </div>
+  <!-- 对话内容区 -->
+  <div id="chat-content" class="flex-1 overflow-y-auto px-6 py-4 space-y-6 custom-scrollbar">
+    <div class="flex flex-col items-center justify-center h-full text-gray-500" id="empty-state">
+      <div class="w-24 h-24 rounded-full bg-primaryLight/30 flex items-center justify-center mb-6">
+        <i class="fa fa-comments-o text-4xl text-primary/70"></i>
+      </div>
+      <p class="text-base" id="empty-state-text">开始您的中医养生咨询吧</p>
+      <p class="text-sm mt-2 text-gray-400" id="empty-state-subtext">可以询问体质调理、饮食建议等问题</p>
+      <!-- 快速提问建议 -->
+      <div class="flex flex-wrap justify-center gap-2 mt-8">
+        <button class="px-4 py-2 bg-white text-sm rounded-full border border-gray-200 hover:bg-primaryLight/30 transition-colors" id="quick-question-1">
+          湿热体质如何调理
+        </button>
+        <button class="px-4 py-2 bg-white text-sm rounded-full border border-gray-200 hover:bg-primaryLight/30 transition-colors" id="quick-question-2">
+          夏季养生要点
+        </button>
+        <button class="px-4 py-2 bg-white text-sm rounded-full border border-gray-200 hover:bg-primaryLight/30 transition-colors" id="quick-question-3">
+          失眠的食疗方法
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- 输入区 -->
+  <div class="p-6 border-t border-gray-200 bg-white">
+    <div class="relative max-w-5xl mx-auto">
+      <textarea 
+        id="message-input" 
+        placeholder="请输入您的问题..." 
+        class="w-full min-h-[110px] max-h-[200px] p-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/30 resize-none text-base"
+      ></textarea>
+      <button id="send-btn" class="absolute right-4 bottom-4 w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white hover:bg-primaryDark transition-colors shadow-sm">
+        <i class="fa fa-paper-plane-o"></i>
+      </button>
+    </div>
+  </div>
+</main>
+  <script src="chat-interaction.js"></script>
+  <script src="app.js"></script>
+  <script src="message-actions.js"></script>
+  <script src="favorites-tool.js"></script>
+  <script>
+    // 初始化默认会话
+    document.addEventListener('DOMContentLoaded', function() {
+      // 添加一些示例对话
+      const chatsList = document.getElementById('my-chats-list');
+      const createChatItem = (title, time) => {
+        const chatItem = document.createElement('div');
+        chatItem.className = 'flex items-center p-3 sidebar-hover rounded-r-lg';
+        chatItem.innerHTML = `
+          <div class="w-10 h-10 rounded-md bg-primaryLight/30 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+            <i class="fa fa-comment-o"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-gray-700 truncate">${title}</p>
+            <p class="text-xs text-gray-400 truncate">${time}</p>
+          </div>
+        `;
+        chatsList.appendChild(chatItem);
+      };
+      // 为工具项添加点击效果
+      const toolItems = document.querySelectorAll('[data-tool]');
+      toolItems.forEach(item => {
+        item.addEventListener('click', function() {
+          toolItems.forEach(i => i.classList.remove('sidebar-active'));
+          this.classList.add('sidebar-active');
+        });
+      });
+      // 快速提问按钮功能
+      const quickQuestionBtns = document.querySelectorAll('#empty-state button');
+      quickQuestionBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.getElementById('message-input').value = this.textContent;
+          document.getElementById('message-input').focus();
+        });
+      });
+
+      // 初始化语言菜单
+      initLanguageMenu();
+    });
+
+    // 语言菜单初始化
+    function initLanguageMenu() {
+      const moreOptionsBtn = document.getElementById('more-options-btn');
+      const languageMenu = document.getElementById('language-menu');
+      
+      // 点击显示/隐藏语言菜单
+      moreOptionsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        languageMenu.classList.toggle('hidden');
+      });
+      
+      // 点击其他区域隐藏菜单
+      document.addEventListener('click', () => {
+        languageMenu.classList.add('hidden');
+      });
+      
+      // 阻止菜单内部点击事件冒泡
+      languageMenu.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+      
+      // 加载保存的语言设置
+      const savedLang = localStorage.getItem('selectedLanguage') || 'zh';
+      setLanguage(savedLang);
+      
+      // 语言选择事件
+      document.querySelectorAll('.language-option').forEach(option => {
+        option.addEventListener('click', () => {
+          const lang = option.getAttribute('data-lang');
+          setLanguage(lang);
+          languageMenu.classList.add('hidden');
+        });
+      });
+    }
+  </script>
+</body>
+</html>

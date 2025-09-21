@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>节气养生 - 本草智养</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义颜色 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7AA874',      // 浅绿主色调
+            primaryLight: '#E8F3E8', // 更浅的绿色背景
+            spring: '#A7F3D0',       // 春季色
+            summer: '#FED7AA',       // 夏季色
+            autumn: '#FEF3C7',       // 秋季色
+            winter: '#DBEAFE',       // 冬季色
+          },
+        },
+      }
+    }
+  </script>
+</head>
+<body class="bg-neutral min-h-screen">
+  <div class="flex">
+    <aside class="w-64 bg-white border-r border-gray-100 h-screen sticky top-0">
+      <!-- 侧边栏内容与主界面一致 -->
+      <div class="p-4 border-b border-gray-100">
+        <h1 class="text-lg font-bold text-primary flex items-center">
+          <i class="fa fa-leaf mr-2"></i>本草智养
+        </h1>
+      </div>
+      <div class="p-4 space-y-4">
+        <div>
+          <p class="text-xs text-gray-500 font-medium mb-2">养生工具</p>
+          <div class="space-y-1">
+            <a href="constitution-test.html" class="flex items-center p-3 hover:bg-primaryLight rounded-r-lg transition-colors">
+              <div class="w-8 h-8 rounded-md bg-primaryLight/50 flex items-center justify-center text-primary mr-3">
+                <i class="fa fa-balance-scale"></i>
+              </div>
+              <span class="text-sm">体质测试</span>
+            </a>
+            <a href="seasonal-health.html" class="flex items-center p-3 bg-primaryLight rounded-r-lg transition-colors">
+              <div class="w-8 h-8 rounded-md bg-primaryLight/50 flex items-center justify-center text-primary mr-3">
+                <i class="fa fa-calendar"></i>
+              </div>
+              <span class="text-sm">节气养生</span>
+            </a>
+            <a href="my-collection.html" class="flex items-center p-3 hover:bg-primaryLight rounded-r-lg transition-colors">
+              <div class="w-8 h-8 rounded-md bg-primaryLight/50 flex items-center justify-center text-primary mr-3">
+                <i class="fa fa-bookmark-o"></i>
+              </div>
+              <span class="text-sm">我的收藏</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-8">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">节气养生指南</h2>
+        
+        <!-- 节气分类标签（可点击筛选） -->
+        <div class="flex flex-wrap gap-2 mb-8">
+          <button class="season-filter px-4 py-2 bg-primary text-white rounded-full text-sm" data-season="all">全部节气</button>
+          <button class="season-filter px-4 py-2 bg-white hover:bg-primaryLight rounded-full text-sm transition-colors" data-season="spring">春季</button>
+          <button class="season-filter px-4 py-2 bg-white hover:bg-primaryLight rounded-full text-sm transition-colors" data-season="summer">夏季</button>
+          <button class="season-filter px-4 py-2 bg-white hover:bg-primaryLight rounded-full text-sm transition-colors" data-season="autumn">秋季</button>
+          <button class="season-filter px-4 py-2 bg-white hover:bg-primaryLight rounded-full text-sm transition-colors" data-season="winter">冬季</button>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- 春季节气 -->
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="spring">
+            <div class="h-36 bg-gradient-to-r from-green-50 to-green-100 flex items-center justify-center">
+              <span class="text-4xl">🌱</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">立春</h3>
+              <p class="text-gray-500 text-sm mb-2">2月3-5日</p>
+              <p class="text-gray-600 text-sm">阳气升发，宜养肝护脾，多食辛甘发散之品。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="spring">
+            <div class="h-36 bg-gradient-to-r from-green-50 to-green-100 flex items-center justify-center">
+              <span class="text-4xl">💧</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">雨水</h3>
+              <p class="text-gray-500 text-sm mb-2">2月18-20日</p>
+              <p class="text-gray-600 text-sm">湿邪加重，宜健脾祛湿，防春寒。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="spring">
+            <div class="h-36 bg-gradient-to-r from-green-50 to-green-100 flex items-center justify-center">
+              <span class="text-4xl">🌬️</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">惊蛰</h3>
+              <p class="text-gray-500 text-sm mb-2">3月5-7日</p>
+              <p class="text-gray-600 text-sm">春雷惊醒万物，宜疏肝理气，防流感。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="spring">
+            <div class="h-36 bg-gradient-to-r from-green-50 to-green-100 flex items-center justify-center">
+              <span class="text-4xl">🌞</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">春分</h3>
+              <p class="text-gray-500 text-sm mb-2">3月20-22日</p>
+              <p class="text-gray-600 text-sm">阴阳平衡，宜调和阴阳，适度春练。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="spring">
+            <div class="h-36 bg-gradient-to-r from-green-50 to-green-100 flex items-center justify-center">
+              <span class="text-4xl">🌸</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">清明</h3>
+              <p class="text-gray-500 text-sm mb-2">4月4-6日</p>
+              <p class="text-gray-600 text-sm">气清景明，宜养肝明目，防"春火"。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="spring">
+            <div class="h-36 bg-gradient-to-r from-green-50 to-green-100 flex items-center justify-center">
+              <span class="text-4xl">🌧️</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">谷雨</h3>
+              <p class="text-gray-500 text-sm mb-2">4月19-21日</p>
+              <p class="text-gray-600 text-sm">雨水增多，宜健脾祛湿，护肤防敏。</p>
+            </div>
+          </div>
+
+          <!-- 夏季节气 -->
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="summer">
+            <div class="h-36 bg-gradient-to-r from-yellow-50 to-orange-100 flex items-center justify-center">
+              <span class="text-4xl">☀️</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">立夏</h3>
+              <p class="text-gray-500 text-sm mb-2">5月5-7日</p>
+              <p class="text-gray-600 text-sm">阳气旺盛，宜养心护阳，清淡饮食。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="summer">
+            <div class="h-36 bg-gradient-to-r from-yellow-50 to-orange-100 flex items-center justify-center">
+              <span class="text-4xl">🌾</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">小满</h3>
+              <p class="text-gray-500 text-sm mb-2">5月20-22日</p>
+              <p class="text-gray-600 text-sm">湿热加重，宜清热利湿，防皮肤病。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="summer">
+            <div class="h-36 bg-gradient-to-r from-yellow-50 to-orange-100 flex items-center justify-center">
+              <span class="text-4xl">🌞</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">芒种</h3>
+              <p class="text-gray-500 text-sm mb-2">6月5-7日</p>
+              <p class="text-gray-600 text-sm">梅雨季节，宜健脾益气，防中暑。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="summer">
+            <div class="h-36 bg-gradient-to-r from-yellow-50 to-orange-100 flex items-center justify-center">
+              <span class="text-4xl">🌞</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">夏至</h3>
+              <p class="text-gray-500 text-sm mb-2">6月21-22日</p>
+              <p class="text-gray-600 text-sm">白昼最长，宜养阴防暑，晚睡早起。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="summer">
+            <div class="h-36 bg-gradient-to-r from-yellow-50 to-orange-100 flex items-center justify-center">
+              <span class="text-4xl">💧</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">小暑</h3>
+              <p class="text-gray-500 text-sm mb-2">7月6-8日</p>
+              <p class="text-gray-600 text-sm">高温潮湿，宜清热解暑，防湿热病。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="summer">
+            <div class="h-36 bg-gradient-to-r from-yellow-50 to-orange-100 flex items-center justify-center">
+              <span class="text-4xl">🔥</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">大暑</h3>
+              <p class="text-gray-500 text-sm mb-2">7月22-24日</p>
+              <p class="text-gray-600 text-sm">全年最热，宜防暑降温，补充津液。</p>
+            </div>
+          </div>
+
+          <!-- 秋季节气 -->
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="autumn">
+            <div class="h-36 bg-gradient-to-r from-yellow-50 to-yellow-200 flex items-center justify-center">
+              <span class="text-4xl">🍂</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">立秋</h3>
+              <p class="text-gray-500 text-sm mb-2">8月7-9日</p>
+              <p class="text-gray-600 text-sm">秋老虎肆虐，宜滋阴润燥，防燥邪。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="autumn">
+            <div class="h-36 bg-gradient-to-r from-yellow-50 to-yellow-200 flex items-center justify-center">
+              <span class="text-4xl">🌾</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">处暑</h3>
+              <p class="text-gray-500 text-sm mb-2">8月22-24日</p>
+              <p class="text-gray-600 text-sm">暑气渐消，宜润肺健脾，防秋燥。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="autumn">
+            <div class="h-36 bg-gradient-to-r from-yellow-50 to-yellow-200 flex items-center justify-center">
+              <span class="text-4xl">🌕</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">白露</h3>
+              <p class="text-gray-500 text-sm mb-2">9月7-9日</p>
+              <p class="text-gray-600 text-sm">早晚温差大，宜保暖防凉，养阴润燥。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="autumn">
+            <div class="h-36 bg-gradient-to-r from-yellow-50 to-yellow-200 flex items-center justify-center">
+              <span class="text-4xl">🌕</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">秋分</h3>
+              <p class="text-gray-500 text-sm mb-2">9月22-24日</p>
+              <p class="text-gray-600 text-sm">阴阳相半，宜滋阴润肺，早睡早起。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="autumn">
+            <div class="h-36 bg-gradient-to-r from-yellow-50 to-yellow-200 flex items-center justify-center">
+              <span class="text-4xl">🍁</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">寒露</h3>
+              <p class="text-gray-500 text-sm mb-2">10月8-9日</p>
+              <p class="text-gray-600 text-sm">寒气渐生，宜温补脾肾，防呼吸道病。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="autumn">
+            <div class="h-36 bg-gradient-to-r from-yellow-50 to-yellow-200 flex items-center justify-center">
+              <span class="text-4xl">🍂</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">霜降</h3>
+              <p class="text-gray-500 text-sm mb-2">10月23-24日</p>
+              <p class="text-gray-600 text-sm">开始降霜，宜防寒保暖，补肾益肺。</p>
+            </div>
+          </div>
+
+          <!-- 冬季节气 -->
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="winter">
+            <div class="h-36 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-center">
+              <span class="text-4xl">❄️</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">立冬</h3>
+              <p class="text-gray-500 text-sm mb-2">11月7-8日</p>
+              <p class="text-gray-600 text-sm">万物收藏，宜补肾藏精，注意保暖。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="winter">
+            <div class="h-36 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-center">
+              <span class="text-4xl">💨</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">小雪</h3>
+              <p class="text-gray-500 text-sm mb-2">11月22-23日</p>
+              <p class="text-gray-600 text-sm">气温骤降，宜温阳散寒，防心脑血管病。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="winter">
+            <div class="h-36 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-center">
+              <span class="text-4xl">❄️</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">大雪</h3>
+              <p class="text-gray-500 text-sm mb-2">12月6-8日</p>
+              <p class="text-gray-600 text-sm">雪量增多，宜温补阳气，早睡晚起。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="winter">
+            <div class="h-36 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-center">
+              <span class="text-4xl">🌙</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">冬至</h3>
+              <p class="text-gray-500 text-sm mb-2">12月21-23日</p>
+              <p class="text-gray-600 text-sm">白昼最短，宜进补养阳，防寒保暖。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="winter">
+            <div class="h-36 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-center">
+              <span class="text-4xl">🧊</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">小寒</h3>
+              <p class="text-gray-500 text-sm mb-2">1月5-7日</p>
+              <p class="text-gray-600 text-sm">一年最冷，宜固本培元，防风寒侵袭。</p>
+            </div>
+          </div>
+
+          <div class="solar-term-card bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow" data-season="winter">
+            <div class="h-36 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-center">
+              <span class="text-4xl">❄️</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">大寒</h3>
+              <p class="text-gray-500 text-sm mb-2">1月20-21日</p>
+              <p class="text-gray-600 text-sm">冬去春来，宜滋补肝肾，迎接新春。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 当前节气重点提示 -->
+        <div class="mt-10 bg-white rounded-xl shadow-sm p-6 border-l-4 border-primary">
+          <h3 class="font-bold text-lg mb-4 flex items-center">
+            <i class="fa fa-lightbulb-o text-primary mr-2"></i>当前节气养生重点
+          </h3>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div>
+              <h4 class="font-medium text-primary mb-2">饮食调理</h4>
+              <p class="text-gray-600 text-sm">根据节气特点，宜选择应季食材，遵循"春养肝、夏养心、秋养肺、冬养肾"的原则。</p>
+            </div>
+            <div>
+              <h4 class="font-medium text-primary mb-2">起居要点</h4>
+              <p class="text-gray-600 text-sm">顺应昼夜变化调整作息，春季早睡早起，夏季晚睡早起，秋季早睡早起，冬季早睡晚起。</p>
+            </div>
+            <div>
+              <h4 class="font-medium text-primary mb-2">运动建议</h4>
+              <p class="text-gray-600 text-sm">春季宜散步踏青，夏季宜清晨锻炼，秋季宜登高秋游，冬季宜室内适度运动。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // 季节筛选功能
+    document.addEventListener('DOMContentLoaded', function() {
+      // 获取所有筛选按钮和节气卡片
+      const filterButtons = document.querySelectorAll('.season-filter');
+      const termCards = document.querySelectorAll('.solar-term-card');
+      
+      // 为筛选按钮添加点击事件
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // 更新按钮样式
+          filterButtons.forEach(btn => {
+            btn.classList.remove('bg-primary', 'text-white');
+            btn.classList.add('bg-white', 'hover:bg-primaryLight');
+          });
+          this.classList.remove('bg-white', 'hover:bg-primaryLight');
+          this.classList.add('bg-primary', 'text-white');
+          
+          // 获取筛选季节
+          const season = this.getAttribute('data-season');
+          
+          // 筛选节气卡片
+          termCards.forEach(card => {
+            if (season === 'all' || card.getAttribute('data-season') === season) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+      
+      // 自动获取当前节气并高亮
+      try {
+        const now = new Date();
+        const month = now.getMonth() + 1;
+        const day = now.getDate();
+        
+        // 简单判断当前节气
+        let currentTerm = '';
+        if ((month === 2 && day >= 3) || (month === 3 && day < 5)) currentTerm = '立春';
+        
+        // 如果找到当前节气，高亮显示
+        if (currentTerm) {
+          const currentCard = Array.from(termCards).find(card => 
+            card.querySelector('h3').textContent === currentTerm
+          );
+          if (currentCard) {
+            currentCard.classList.add('ring-2', 'ring-primary');
+          }
+        }
+      } catch (e) {
+        console.log('自动定位当前节气失败:', e);
+      }
+    });
+  </script>
+</body>
+</html>
